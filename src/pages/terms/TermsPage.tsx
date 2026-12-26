@@ -94,7 +94,7 @@ export function TermsPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 70% 90% at 92% 55%, rgb(219 37 28 / 0.55), transparent 55%), linear-gradient(100deg, #050505 35%, #180909 72%, #2a0e0e 100%)',
+              'radial-gradient(ellipse 70% 90% at 92% 55%, rgb(128 21 33 / 0.55), transparent 55%), linear-gradient(100deg, #050505 35%, #180909 72%, #2a0e0e 100%)',
           }}
         />
 

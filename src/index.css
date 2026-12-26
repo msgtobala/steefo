@@ -116,13 +116,12 @@
   --font-display:
     'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand — Figma uses two reds:
-   * #DB251C = primary CTAs, accent words in headlines, badges
-   * #EB1C24 = section eyebrows / labels (uppercase)
+  /* Brand
+   * #801521 = primary CTAs, accent words, badges, section eyebrows
    */
-  --color-brand: #db251c;
-  --color-brand-hover: #c21f18;
-  --color-brand-label: #eb1c24;
+  --color-brand: #801521;
+  --color-brand-hover: #6b121c;
+  --color-brand-label: #801521;
   --color-brand-foreground: #ffffff;
 
   /* Surfaces */
@@ -153,19 +152,18 @@
   --color-border-strong: #d4d4d4;
   --color-border-input: #818181;
   --color-border-dark: #2a2a2a;
-  --color-ring: #db251c;
+  --color-ring: #801521;
 
   /* Overlays — About product/capability cards */
   --color-overlay: rgb(0 0 0 / 0.4);
   --color-overlay-strong: rgb(0 0 0 / 0.65);
   --color-overlay-light: rgb(243 243 243 / 0.6);
   --color-overlay-mid: rgb(34 34 34 / 0.5);
-  --color-overlay-brand: rgb(219 37 28 / 0.5);
+  --color-overlay-brand: rgb(128 21 33 / 0.5);
 
-  /* Header glass (Desktop Header — identical on all 6 pages) */
-  --color-header: rgb(0 0 0 / 0.3);
+  /* Header bar — solid brand (identical on all pages) */
+  --color-header: var(--color-brand);
   --color-header-foreground: #ffffff;
-  --blur-header: 19.1px;
 
   /* Typography scale — measured from About / Products / Insights / Careers / Contact */
   --text-eyebrow: 0.875rem; /* 14px Space Grotesk Medium, uppercase */
@@ -271,6 +269,7 @@
   --container-page: 90rem; /* 1440px artboard */
   --container-content: 82.5rem; /* 1320px = 1440 − 60 − 60 */
   --container-header: 70.625rem; /* 1130px floating header bar */
+  --container-header-compact: 37.5rem; /* 600px header bar after scroll */
 }
 
 /* -------------------------------------------------------------------------- */
@@ -416,7 +415,7 @@
   text-wrap: pretty;
 }
 
-/* Section eyebrow — Space Grotesk Medium 14px uppercase #EB1C24 */
+/* Section eyebrow — Space Grotesk Medium 14px uppercase brand */
 @utility text-eyebrow {
   font-family: var(--font-display);
   font-size: var(--text-eyebrow);
@@ -575,7 +574,7 @@
   background: radial-gradient(
     220px circle at var(--mx) var(--my),
     var(--color-brand) 0%,
-    rgb(219 37 28 / 0.35) 28%,
+    rgb(128 21 33 / 0.35) 28%,
     transparent 58%
   );
   /* Unprefixed only — manual -webkit-mask* pairing makes Lightning CSS drop mask-composite:exclude */
@@ -589,7 +588,7 @@
   z-index: 0;
   background: radial-gradient(
     45% 45% at var(--mx) var(--my),
-    rgb(219 37 28 / 0.12) 0%,
+    rgb(128 21 33 / 0.12) 0%,
     transparent 70%
   );
 }

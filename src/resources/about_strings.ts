@@ -68,7 +68,6 @@ export const aboutStrings = {
   team: {
     'suresh-agrawal': { name: 'Suresh Agrawal', role: 'Founder & Chairman' },
     'suril-agarwal': { name: 'Suril Agarwal', role: 'Director' },
-    engineering: { name: 'Name', role: 'Engineering' },
   },
   awards: {
     eyebrow: 'Certifications & Awards',

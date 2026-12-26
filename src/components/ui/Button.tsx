@@ -14,7 +14,7 @@ import {
 } from './button-clip'
 import { cn } from '../../utils/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary'
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'inverse'
 
 type ButtonCutCorners = ButtonCorner | ButtonCorner[] | 'none'
 
@@ -57,6 +57,7 @@ const VARIANT_DEFAULT_CORNERS: Record<ButtonVariant, ButtonCorner[]> = {
   primary: ['top-right'],
   secondary: ['bottom-left'],
   tertiary: ['top-right'],
+  inverse: ['top-right'],
 }
 
 function ArrowRightIcon({ className }: { className?: string }) {
@@ -118,6 +119,14 @@ const variantClass: Record<ButtonVariant, { shell?: string; control: string }> =
         'bg-surface-dark text-surface-dark-foreground',
         'hover:bg-surface-dark-elevated',
         'active:bg-surface-dark-elevated',
+      ),
+    },
+    /** White CTA for brand-colored surfaces (header). */
+    inverse: {
+      control: cn(
+        'bg-surface text-brand',
+        'hover:bg-surface-muted',
+        'active:bg-surface-subtle',
       ),
     },
   }

@@ -52,11 +52,10 @@ export const aboutCapabilities: AboutCapabilityConfig[] = [
   { id: 'innovative-design', icon: 'verifiedUser', image: 'capability04' },
 ]
 
-/** Leadership single row — 3 tiles (sales row removed) */
+/** Leadership single row — 2 tiles, 50-50 */
 export const aboutTeam: AboutTeamConfig[] = [
   { id: 'suresh-agrawal', image: 'innovatorSureshAgrawal' },
   { id: 'suril-agarwal', image: 'innovatorSurilAgarwal' },
-  { id: 'engineering' },
 ]
 
 /** Awards gallery — award_1 … award_9 */

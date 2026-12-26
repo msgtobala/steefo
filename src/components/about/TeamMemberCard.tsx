@@ -25,12 +25,14 @@ export function TeamMemberCard({
       className={cn('flex flex-col items-center gap-10 text-center', className)}
       {...rest}
     >
-      <div className="motion-media aspect-[330/270] w-full max-w-[330px]">
+      <div className="motion-media aspect-square w-full max-w-[330px]">
         {image ? (
           <img
             src={images[image]}
             alt={name}
-            className="motion-zoom size-full object-cover"
+            width={1254}
+            height={1254}
+            className="motion-zoom size-full object-cover object-top"
           />
         ) : (
           <div

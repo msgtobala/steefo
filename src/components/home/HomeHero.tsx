@@ -1,13 +1,19 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
-import {
-  prefersReducedMotion,
-  registerGsap,
-  ScrollTrigger,
-} from '../../lib/gsap'
-import { images } from '../../resources/images'
+import { createFrameSequence } from '../../lib/frame-sequence'
+import { gsap, prefersReducedMotion, registerGsap } from '../../lib/gsap'
+import { heroFrames } from '../../resources/images'
 import { homeStrings } from '../../resources/home_strings'
 import { cn } from '../../utils'
+
+/** Phones in portrait get their own crop and a lighter frame set. */
+const MOBILE_FRAMES_QUERY = '(max-width: 639px) and (orientation: portrait)'
+
+/** Pinned scroll length, in viewport heights. */
+const PIN_SCREENS = 3
+
+/** The title finishes here; the footage plays on for the rest of the pin. */
+const TITLE_END = 0.55
 
 export type HomeHeroProps = {
   className?: string
@@ -15,11 +21,12 @@ export type HomeHeroProps = {
 
 /**
  * Home hero banner — Figma Home 1:16 / 1:17 / 1:2308
- * Scroll-pinned character reveal (Terminal-style reference):
+ * Scroll-pinned image sequence with a character reveal on top:
  * characters appear L→R; revealed = white; leading letter = brand red.
  */
 export function HomeHero({ className }: HomeHeroProps) {
   const rootRef = useRef<HTMLElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
   const { titleLine1, titleLine2, mediaAriaLabel } = homeStrings.hero
   const lines = [titleLine1, titleLine2]
   const fullTitle = `${titleLine1} ${titleLine2}`
@@ -28,7 +35,8 @@ export function HomeHero({ className }: HomeHeroProps) {
     () => {
       registerGsap()
       const root = rootRef.current
-      if (!root) return
+      const canvas = canvasRef.current
+      if (!root || !canvas) return
 
       const chars = Array.from(
         root.querySelectorAll<HTMLElement>('[data-hero-char]'),
@@ -55,24 +63,49 @@ export function HomeHero({ className }: HomeHeroProps) {
 
       paint(0, false)
 
-      const trigger = ScrollTrigger.create({
-        trigger: root,
-        start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * 1.15)}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.35,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
+      const sequence = createFrameSequence(
+        canvas,
+        window.matchMedia(MOBILE_FRAMES_QUERY).matches
+          ? heroFrames.mobile
+          : heroFrames.desktop,
+      )
+
+      const state = { progress: 0 }
+      let painted = 0
+
+      const tween = gsap.to(state, {
+        progress: 1,
+        ease: 'none',
+        onUpdate: () => {
+          sequence.seek(state.progress)
+
           const n = chars.length
-          const revealed = Math.min(n, Math.floor(self.progress * (n + 1)))
-          paint(revealed, self.progress >= 1 || revealed >= n)
+          const revealed = Math.min(
+            n,
+            Math.floor((state.progress / TITLE_END) * (n + 1)),
+          )
+          const done = state.progress >= TITLE_END
+          const key = done ? n + 1 : revealed
+          if (key === painted) return
+          painted = key
+          paint(revealed, done)
+        },
+        scrollTrigger: {
+          trigger: root,
+          start: 'top top',
+          end: () => `+=${Math.round(window.innerHeight * PIN_SCREENS)}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.35,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       })
 
       return () => {
-        trigger.kill()
+        tween.scrollTrigger?.kill()
+        tween.kill()
+        sequence.destroy()
       }
     },
     { scope: rootRef },
@@ -87,13 +120,22 @@ export function HomeHero({ className }: HomeHeroProps) {
       )}
       aria-label={mediaAriaLabel}
     >
-      <img
-        src={images.heroBanner}
-        alt=""
-        width={2560}
-        height={1390}
-        fetchPriority="high"
-        decoding="async"
+      {/* First frame: shown while the sequence loads, and for reduced motion */}
+      <picture>
+        <source media={MOBILE_FRAMES_QUERY} srcSet={heroFrames.mobile[0]} />
+        <img
+          src={heroFrames.desktop[0]}
+          alt=""
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover object-center"
+        />
+      </picture>
+      <canvas
+        ref={canvasRef}
+        aria-hidden
         className="absolute inset-0 size-full object-cover object-center"
       />
       <div
@@ -125,7 +167,7 @@ export function HomeHero({ className }: HomeHeroProps) {
                     className="inline"
                     style={{ visibility: 'hidden', color: '#ffffff' }}
                   >
-                    {char === ' ' ? '\u00A0' : char}
+                    {char}
                   </span>
                 ))}
               </span>

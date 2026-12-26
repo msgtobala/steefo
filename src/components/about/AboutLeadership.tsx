@@ -6,7 +6,6 @@ import { icons } from '../../resources/icons'
 import type { ImageKey } from '../../resources/images'
 import {
   cn,
-  PLUS_GRID_V_LINES,
   plusGridHLineStyle,
   plusGridPlusStyle,
   plusGridVLineStyle,
@@ -29,8 +28,9 @@ export type AboutLeadershipProps = {
 }
 
 const LINE_OVERHANG_PX = 48
-/** Single-row leadership grid (3 tiles). */
+/** Single-row leadership grid (2 tiles, 50-50). */
 const LEADERSHIP_H_LINES = ['0%', '100%'] as const
+const LEADERSHIP_V_LINES = ['0%', '50%', '100%'] as const
 
 /**
  * Leadership grid — Figma About 1:3053 / team cards + plus grid
@@ -84,7 +84,7 @@ export function AboutLeadership({
                   style={plusGridHLineStyle(top, LINE_OVERHANG_PX)}
                 />
               ))}
-              {PLUS_GRID_V_LINES.map((left) => (
+              {LEADERSHIP_V_LINES.map((left) => (
                 <img
                   key={`v-${left}`}
                   src={icons.gridLineV}
@@ -94,7 +94,7 @@ export function AboutLeadership({
                 />
               ))}
               {LEADERSHIP_H_LINES.flatMap((top) =>
-                PLUS_GRID_V_LINES.map((left) => (
+                LEADERSHIP_V_LINES.map((left) => (
                   <div
                     key={`plus-${left}-${top}`}
                     className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
@@ -114,7 +114,7 @@ export function AboutLeadership({
             </div>
 
             <div
-              className="relative z-[1] grid grid-cols-3"
+              className="relative z-[1] grid grid-cols-2"
               data-animate-stagger
             >
               {members.map((member) => (
@@ -133,7 +133,7 @@ export function AboutLeadership({
         </div>
 
         <div
-          className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:hidden"
+          className="grid grid-cols-2 gap-6 sm:gap-12 lg:hidden"
           data-animate-stagger
         >
           {members.map((member) => (

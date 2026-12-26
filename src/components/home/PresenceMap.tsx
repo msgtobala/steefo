@@ -50,12 +50,12 @@ const INDIA_BY_NAME = new Set(['Siachen Glacier'])
 /**
  * Figma World map (1:58) path paints — from exported SVG:
  * inactive fill #BCBCBC @ 16% (reads as ~#1E1E1E on black),
- * active #DB251C solid, stroke #565656 / 0.5
+ * active #801521 solid, stroke #565656 / 0.5
  */
 const FILL_DEFAULT = '#bcbcbc'
 const FILL_DEFAULT_OPACITY = 0.16
-const FILL_ACTIVE = '#db251c'
-const FILL_HOVER = '#eb1c24'
+const FILL_ACTIVE = '#801521'
+const FILL_HOVER = '#801521'
 const STROKE = '#565656'
 const STROKE_WIDTH = 0.5
 

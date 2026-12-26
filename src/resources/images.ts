@@ -1,4 +1,5 @@
 import logo from '../assets/images/brand/logo.svg'
+import logoWhite from '../assets/images/brand/logo_white.svg'
 import pattern from '../assets/images/brand/pattern.png'
 import patternDark from '../assets/images/brand/pattern_dark.png'
 import aboutBanner from '../assets/images/about/about_banner.svg'
@@ -28,7 +29,6 @@ import productTurnkeySolutionsBanner from '../assets/images/products/turnkey_sol
 import productWireRodLines from '../assets/images/products/wire_rod_lines.png'
 import productWireRodLinesBanner from '../assets/images/products/wire_rod_lines_banner.jpg'
 import subscribeBanner from '../assets/images/common/subscribe_banner.jpg'
-import heroBanner from '../assets/images/home/hero_banner.webp'
 import heroIntroBg from '../assets/images/home/hero_intro_bg.svg'
 import homePresenceBg from '../assets/images/home/home_presence_bg.svg'
 import homeStatsBg from '../assets/images/home/home_stats_bg.svg'
@@ -56,6 +56,7 @@ import insight07 from '../assets/images/insights/insight_07.png'
  */
 export const images = {
   logo,
+  logoWhite,
   pattern,
   patternDark,
   aboutBanner,
@@ -84,7 +85,6 @@ export const images = {
   productWireRodLinesBanner,
   productTurnkeySolutions,
   productTurnkeySolutionsBanner,
-  heroBanner,
   heroIntroBg,
   homePresenceBg,
   homeStatsBg,
@@ -109,3 +109,26 @@ export const images = {
 } as const
 
 export type ImageKey = keyof typeof images
+
+/** Glob results as URLs in filename order (001, 002, …). */
+function toFrameUrls(modules: Record<string, string>): readonly string[] {
+  return Object.keys(modules)
+    .sort()
+    .map((path) => modules[path])
+}
+
+/** Home hero scroll sequence — landscape 1920×1080, portrait phones 720×1280. */
+export const heroFrames = {
+  desktop: toFrameUrls(
+    import.meta.glob<string>(
+      '../assets/images/home/hero_sequence/desktop/*.webp',
+      { eager: true, query: '?url', import: 'default' },
+    ),
+  ),
+  mobile: toFrameUrls(
+    import.meta.glob<string>(
+      '../assets/images/home/hero_sequence/mobile/*.webp',
+      { eager: true, query: '?url', import: 'default' },
+    ),
+  ),
+}
