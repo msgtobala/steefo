@@ -14,7 +14,7 @@ import {
 } from './button-clip'
 import { cn } from '../../utils/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'inverse'
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'inverse' | 'outline'
 
 type ButtonCutCorners = ButtonCorner | ButtonCorner[] | 'none'
 
@@ -58,6 +58,7 @@ const VARIANT_DEFAULT_CORNERS: Record<ButtonVariant, ButtonCorner[]> = {
   secondary: ['bottom-left'],
   tertiary: ['top-right'],
   inverse: ['top-right'],
+  outline: ['top-right'],
 }
 
 function ArrowRightIcon({ className }: { className?: string }) {
@@ -121,6 +122,15 @@ const variantClass: Record<ButtonVariant, { shell?: string; control: string }> =
         'active:bg-surface-dark-elevated',
       ),
     },
+    /** White CTA with a brand outline. */
+    outline: {
+      shell: 'bg-brand',
+      control: cn(
+        'bg-surface text-foreground',
+        'hover:bg-surface-muted',
+        'active:bg-surface-subtle',
+      ),
+    },
     /** White CTA for brand-colored surfaces (header). */
     inverse: {
       control: cn(
@@ -154,7 +164,7 @@ export const Button = forwardRef<
   )
   const showArrow = withArrow ?? variant === 'tertiary'
   const styles = variantClass[variant]
-  const hasBorderShell = variant === 'secondary' || variant === 'tertiary'
+  const hasBorderShell = styles.shell !== undefined
   const shellClipPath = getButtonClipPath(corners, cutSize)
   const controlClipPath = hasBorderShell
     ? getButtonClipPath(corners, getInnerCutSize(cutSize))

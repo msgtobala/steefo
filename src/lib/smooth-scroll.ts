@@ -41,6 +41,21 @@ export function scrollToTop() {
   else window.scrollTo(0, 0)
 }
 
+/** Bring a section into view, honouring its scroll-margin. */
+export function scrollToSection(
+  target: HTMLElement,
+  { immediate = false } = {},
+) {
+  if (!lenis) {
+    target.scrollIntoView()
+    return
+  }
+  // After a page change, pins and page height must be current before measuring
+  if (immediate) ScrollTrigger.refresh()
+  lenis.resize()
+  lenis.scrollTo(target, { immediate, force: immediate })
+}
+
 /** Block page scrolling (splash, open menu). Returns the matching unlock. */
 export function lockScroll(): () => void {
   let released = false

@@ -45,6 +45,15 @@ export const uiConstants = {
     privacy: '/privacy',
     disclaimer: '/disclaimer',
   },
+
+  /** Element ids that menu links jump to. */
+  sections: {
+    story: 'our-story',
+    facilities: 'facilities',
+    leadership: 'leadership',
+    certifications: 'certifications',
+    globalPresence: 'global-presence',
+  },
 } as const
 
 export type UiConstants = typeof uiConstants

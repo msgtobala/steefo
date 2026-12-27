@@ -1,4 +1,5 @@
 import { Container } from '../common'
+import { uiConstants } from '../../constants/ui_constants'
 import { cn } from '../../utils'
 
 export type AboutStoryValue = {
@@ -27,7 +28,8 @@ export function AboutStory({
 }: AboutStoryProps) {
   return (
     <section
-      className={cn('mt-10 md:mt-14', className)}
+      id={uiConstants.sections.story}
+      className={cn('mt-10 scroll-mt-20 md:mt-14 md:scroll-mt-36', className)}
       data-animate-section
     >
       <Container>

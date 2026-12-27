@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { uiConstants } from '../../constants/ui_constants'
 import { Container } from '../common'
 import { AboutStatCard } from './AboutStatCard'
 import { useCountUp } from '../../hooks/useCountUp'
@@ -73,7 +74,10 @@ export function AboutHero({
         </p>
       </Container>
 
-      <div className="relative mt-10 md:mt-12">
+      <div
+        id={uiConstants.sections.facilities}
+        className="relative mt-10 scroll-mt-20 md:mt-12 md:scroll-mt-30"
+      >
         <div className="motion-media group h-[320px] w-full md:h-[520px] lg:h-[688px]" data-animate-hero>
           <img
             src={images.aboutBanner}

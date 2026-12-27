@@ -28,6 +28,7 @@ import productTurnkeySolutions from '../assets/images/products/turnkey_solutions
 import productTurnkeySolutionsBanner from '../assets/images/products/turnkey_solutions_for_steel_plants_banner.webp'
 import productWireRodLines from '../assets/images/products/wire_rod_lines.webp'
 import productWireRodLinesBanner from '../assets/images/products/wire_rod_lines_banner.webp'
+import joinTeam from '../assets/images/common/join_team.webp'
 import subscribeBanner from '../assets/images/common/subscribe_banner.webp'
 import heroIntroBg from '../assets/images/home/hero_intro_bg.svg'
 import homePresenceBg from '../assets/images/home/home_presence_bg.svg'
@@ -94,6 +95,7 @@ export const images = {
   deliver04,
   deliver05,
   deliver06,
+  joinTeam,
   subscribeBanner,
   testimonial01,
   testimonial02,

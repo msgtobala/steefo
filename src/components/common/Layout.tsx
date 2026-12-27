@@ -6,7 +6,11 @@ import { Header } from './Header'
 import { WhatsAppFloat } from './WhatsAppFloat'
 import { IntroReveal } from './IntroReveal'
 import { SubscribeBanner } from './SubscribeBanner'
-import { scrollToTop, startSmoothScroll } from '../../lib/smooth-scroll'
+import {
+  scrollToSection,
+  scrollToTop,
+  startSmoothScroll,
+} from '../../lib/smooth-scroll'
 import { cn } from '../../utils/cn'
 
 /**
@@ -17,10 +21,11 @@ import { cn } from '../../utils/cn'
  * - Footer is full-bleed and stacks on mobile/tablet
  * - WhatsApp float stays visible; opens WhatsApp Web Business in a new tab
  * - Page scrolling is eased (Lenis) unless reduced motion is requested
- * - Scroll always starts at top (reload + route change)
+ * - Scroll starts at top (reload + route change) unless the URL names a section
  */
 export function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const shownPathname = useRef<string | null>(null)
   const introPlayed = useRef(false)
 
   useEffect(() => {
@@ -31,13 +36,35 @@ export function Layout() {
 
   useEffect(() => startSmoothScroll(), [])
 
+  // New page: jump to the linked section, or the top. Same page: glide to it.
   useEffect(() => {
-    scrollToTop()
-  }, [pathname])
+    const isNewPage = shownPathname.current !== pathname
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+
+    if (!target) {
+      shownPathname.current = pathname
+      if (isNewPage) scrollToTop()
+      return
+    }
+
+    // Wait a frame: pinned sections change the page height while they mount
+    const frame = requestAnimationFrame(() => {
+      shownPathname.current = pathname
+      scrollToSection(target, { immediate: isNewPage })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash, key])
+
+  // A link straight to a home section skips the splash, now and afterwards
+  const showIntro =
+    pathname === uiConstants.routes.home && !hash && !introPlayed.current
+  useEffect(() => {
+    if (pathname === uiConstants.routes.home && hash) introPlayed.current = true
+  }, [pathname, hash])
 
   return (
     <div className="relative flex min-h-svh flex-col overflow-x-clip font-display">
-      {pathname === uiConstants.routes.home && !introPlayed.current ? (
+      {showIntro ? (
         <IntroReveal onComplete={() => { introPlayed.current = true }} />
       ) : null}
       <Header />

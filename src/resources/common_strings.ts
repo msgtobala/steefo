@@ -20,6 +20,36 @@ export const commonStrings = {
     closeMenu: 'Close menu',
   },
 
+  /** Panel under “About us” in the desktop header. */
+  aboutMenu: {
+    title: 'About Us',
+    body: 'India’s premier steel plant equipment manufacturer since 1982. A Government-recognized Star Export House.',
+    learnMore: 'Learn More',
+    whoWeAre: 'Who we are',
+    ourReach: 'Our reach',
+    links: {
+      company: { title: 'Company Overview', body: 'Our story and mission' },
+      leadership: { title: 'Our Leadership', body: 'Meet the team' },
+      facilities: {
+        title: 'Our Facilities',
+        body: '25,000 sqm manufacturing campus',
+      },
+      certifications: {
+        title: 'Certifications',
+        body: 'ISO 9001 & quality standards',
+      },
+      globalClients: { title: 'Global Clients', body: '50+ countries served' },
+      caseStudies: {
+        title: 'Case Studies',
+        body: 'Real-world success stories',
+      },
+    },
+    joinTitle: 'Join our team',
+    joinBody:
+      'Work with world-class engineers on cutting-edge steel plant projects across the globe.',
+    viewOpenings: 'View Openings',
+  },
+
   cta: {
     letsTalk: 'Let’s talk',
     letsTalkAriaLabel: "Let's talk",

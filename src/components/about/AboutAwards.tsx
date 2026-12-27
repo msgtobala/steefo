@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { CarouselNav, Container } from '../common'
 import { AwardCard } from './AwardCard'
+import { uiConstants } from '../../constants/ui_constants'
 import { aboutStrings } from '../../resources/about_strings'
 import type { ImageKey } from '../../resources/images'
 import { cn } from '../../utils'
@@ -43,7 +44,8 @@ export function AboutAwards({
 
   return (
     <section
-      className={cn('mt-16 md:mt-24', className)}
+      id={uiConstants.sections.certifications}
+      className={cn('mt-16 scroll-mt-20 md:mt-24 md:scroll-mt-36', className)}
       data-animate-section
     >
       <Container className="mb-8 flex flex-col items-center text-center md:mb-10">

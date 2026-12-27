@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { PresenceMap } from './PresenceMap'
+import { uiConstants } from '../../constants/ui_constants'
 import { gsap, prefersReducedMotion, registerGsap } from '../../lib/gsap'
 import { homeStrings } from '../../resources/home_strings'
 import { images } from '../../resources/images'
@@ -82,8 +83,12 @@ export function HomePresence({ markets, className }: HomePresenceProps) {
 
   return (
     <section
+      id={uiConstants.sections.globalPresence}
       ref={rootRef}
-      className={cn('relative w-full overflow-hidden', className)}
+      className={cn(
+        'relative w-full scroll-mt-20 overflow-hidden md:scroll-mt-30',
+        className,
+      )}
       aria-label={eyebrow}
     >
       {/* Figma 51:4055 — black shell + bottom trapezoid tab (reveals page white) */}

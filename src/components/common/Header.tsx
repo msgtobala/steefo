@@ -1,9 +1,10 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { uiConstants } from '../../constants/ui_constants'
 import { commonStrings } from '../../resources/common_strings'
 import { images } from '../../resources/images'
 import { Button } from '../ui'
+import { AboutMenu } from './AboutMenu'
 import { Container } from './Container'
 import { lockScroll } from '../../lib/smooth-scroll'
 import { cn } from '../../utils/cn'
@@ -46,6 +47,9 @@ function MenuIcon({ open }: { open: boolean }) {
 /** Scroll distance (px) after which the header switches to its compact bar. */
 const COMPACT_SCROLL_Y = 40
 
+/** Grace period before the About panel closes, so a stray move doesn't lose it. */
+const ABOUT_CLOSE_DELAY_MS = 180
+
 export type HeaderProps = {
   className?: string
 }
@@ -57,17 +61,49 @@ export type HeaderProps = {
 export function Header({ className }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const aboutCloseTimer = useRef(0)
   const location = useLocation()
   const menuId = useId()
+  const aboutMenuId = useId()
 
   useEffect(() => {
     setMenuOpen(false)
+    setAboutOpen(false)
   }, [location.pathname])
+
+  useEffect(() => () => window.clearTimeout(aboutCloseTimer.current), [])
+
+  useEffect(() => {
+    if (!aboutOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAboutOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [aboutOpen])
+
+  const openAbout = () => {
+    window.clearTimeout(aboutCloseTimer.current)
+    setAboutOpen(true)
+  }
+  const closeAbout = () => {
+    window.clearTimeout(aboutCloseTimer.current)
+    setAboutOpen(false)
+  }
+  const closeAboutSoon = () => {
+    window.clearTimeout(aboutCloseTimer.current)
+    aboutCloseTimer.current = window.setTimeout(
+      () => setAboutOpen(false),
+      ABOUT_CLOSE_DELAY_MS,
+    )
+  }
 
   useEffect(() => {
     const onScroll = () => {
       const next = window.scrollY > COMPACT_SCROLL_Y
       setScrolled(next)
+      if (next) setAboutOpen(false)
       // The desktop menu only exists in the compact bar
       if (!next && window.matchMedia('(width >= 64rem)').matches) {
         setMenuOpen(false)
@@ -157,15 +193,57 @@ export function Header({ className }: HeaderProps) {
                 className="hidden items-center gap-[33px] lg:flex"
                 aria-label={nav.mainAriaLabel}
               >
-                {navItems.map(({ to, label }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    className={(state) => cn(linkClass(state), 'p-1')}
-                  >
-                    {label}
-                  </NavLink>
-                ))}
+                {navItems.map(({ to, label }) =>
+                  to === routes.about ? (
+                    // Full bar height, so the pointer can reach the panel below
+                    <div
+                      key={to}
+                      className="flex h-20 items-center"
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== 'touch') openAbout()
+                      }}
+                      onPointerLeave={closeAboutSoon}
+                      onBlur={(event) => {
+                        if (!event.currentTarget.contains(event.relatedTarget)) {
+                          closeAbout()
+                        }
+                      }}
+                    >
+                      <NavLink
+                        to={to}
+                        className={({ isActive }) =>
+                          cn(
+                            linkClass({ isActive: isActive || aboutOpen }),
+                            'p-1',
+                          )
+                        }
+                        aria-expanded={aboutOpen}
+                        aria-controls={aboutMenuId}
+                        onFocus={(event) => {
+                          if (event.currentTarget.matches(':focus-visible')) {
+                            openAbout()
+                          }
+                        }}
+                        onClick={closeAbout}
+                      >
+                        {label}
+                      </NavLink>
+                      <AboutMenu
+                        id={aboutMenuId}
+                        open={aboutOpen}
+                        onNavigate={closeAbout}
+                      />
+                    </div>
+                  ) : (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      className={(state) => cn(linkClass(state), 'p-1')}
+                    >
+                      {label}
+                    </NavLink>
+                  ),
+                )}
               </nav>
 
               <div className="hidden sm:block">

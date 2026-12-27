@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { uiConstants } from '../../constants/ui_constants'
 import { Container, SpotlightCell } from '../common'
 import { TeamMemberCard } from './TeamMemberCard'
 import { usePlusPulse } from '../../hooks/usePlusPulse'
@@ -48,8 +49,9 @@ export function AboutLeadership({
 
   return (
     <section
+      id={uiConstants.sections.leadership}
       ref={sectionRef}
-      className={cn('mt-16 md:mt-24', className)}
+      className={cn('mt-16 scroll-mt-20 md:mt-24 md:scroll-mt-36', className)}
       data-animate-section
     >
       <Container className="flex flex-col items-center text-center">
