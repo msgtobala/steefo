@@ -2,14 +2,12 @@ export const homeStrings = {
   hero: {
     titleLine1: 'Engineering the backbone',
     titleLine2: 'of modern steel.',
+    /** Follow the title, one after the other, as the film plays on. */
+    followUps: [
+      ['through every', 'mill we build.'],
+      ['Precision manufacturing', 'that powers nations.'],
+    ],
     mediaAriaLabel: 'Steefo manufacturing facility',
-  },
-  intro: {
-    titleLine1: 'through every',
-    titleLine2: 'mill we build.',
-    subtitleLine1: 'Precision',
-    subtitleLine2: 'manufacturing',
-    subtitleLine3: 'that powers nations.',
   },
   mission: {
     eyebrow: 'SINCE 1982',

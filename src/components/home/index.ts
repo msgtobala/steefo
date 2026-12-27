@@ -1,5 +1,4 @@
 export { HomeHero, type HomeHeroProps } from './HomeHero'
-export { HomeIntro, type HomeIntroProps } from './HomeIntro'
 export { HomeMission, type HomeMissionProps } from './HomeMission'
 export { HomeStats, type HomeStatsProps } from './HomeStats'
 export {

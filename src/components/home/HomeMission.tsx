@@ -11,7 +11,7 @@ export type HomeMissionProps = {
 }
 
 /**
- * Home mission band — centered copy + CTAs below HomeIntro.
+ * Home mission band — centered copy + CTAs below HomeHero.
  * White panel with 185px vertical margins (Figma spacing).
  */
 export function HomeMission({ className }: HomeMissionProps) {

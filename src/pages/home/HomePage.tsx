@@ -3,7 +3,6 @@ import {
   HomeDeliver,
   HomeHero,
   HomeInsights,
-  HomeIntro,
   HomeMission,
   // HomePartners,
   HomePresence,
@@ -34,7 +33,6 @@ export function HomePage() {
   return (
     <div ref={rootRef}>
       <HomeHero />
-      <HomeIntro />
       <HomeMission />
       <HomeStats />
       <HomeDeliver items={homeDeliverItems} />
