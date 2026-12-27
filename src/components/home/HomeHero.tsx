@@ -10,6 +10,9 @@ import { cn } from '../../utils'
 /** Phones in portrait get their own crop and a lighter frame set. */
 const MOBILE_FRAMES_QUERY = '(max-width: 639px) and (orientation: portrait)'
 
+/** Devices scrolled by mouse or trackpad, where Lenis does the smoothing. */
+const WHEEL_QUERY = '(hover: hover) and (pointer: fine)'
+
 /** Pinned scroll length, in viewport heights. */
 const PIN_SCREENS = 5
 
@@ -98,7 +101,8 @@ export function HomeHero({ className }: HomeHeroProps) {
           end: () => `+=${Math.round(window.innerHeight * PIN_SCREENS)}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.35,
+          // Lenis already eases wheel scrolling; easing twice makes the film lag
+          scrub: window.matchMedia(WHEEL_QUERY).matches ? true : 0.35,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
