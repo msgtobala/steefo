@@ -1,5 +1,8 @@
 const PARALLEL_LOADS = 6
 
+/** Every Nth frame counts as a key frame: enough to scrub the whole sequence. */
+const KEY_FRAME_STEP = 4
+
 /** Coarse-to-fine order, so early scrolling already spans the whole sequence. */
 function getLoadOrder(count: number): number[] {
   const order = new Set<number>([0, count - 1])
@@ -16,10 +19,14 @@ function getLoadOrder(count: number): number[] {
 export function createFrameSequence(
   canvas: HTMLCanvasElement,
   urls: readonly string[],
+  onKeyFramesReady?: () => void,
 ) {
   const context = canvas.getContext('2d')
   const frames: Array<HTMLImageElement | undefined> = new Array(urls.length)
   const queue = getLoadOrder(urls.length)
+  const pendingKeyFrames = new Set(
+    queue.filter((i) => i % KEY_FRAME_STEP === 0 || i === urls.length - 1),
+  )
   let target = 0
   let painted = -1
   let destroyed = false
@@ -44,6 +51,14 @@ export function createFrameSequence(
     painted = index
   }
 
+  // Failed frames settle too, so one bad request can't hold up the splash
+  const settle = (index: number) => {
+    if (pendingKeyFrames.delete(index) && pendingKeyFrames.size === 0) {
+      onKeyFramesReady?.()
+    }
+    loadNext()
+  }
+
   const loadNext = () => {
     const index = queue.shift()
     if (destroyed || index === undefined) return
@@ -53,10 +68,12 @@ export function createFrameSequence(
       if (destroyed) return
       frames[index] = image
       paint()
-      loadNext()
+      settle(index)
     }
     // A missing frame is skipped; its neighbour is shown instead
-    image.onerror = loadNext
+    image.onerror = () => {
+      if (!destroyed) settle(index)
+    }
     image.src = urls[index]
   }
 

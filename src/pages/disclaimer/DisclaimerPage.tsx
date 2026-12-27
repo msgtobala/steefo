@@ -196,96 +196,97 @@ export function DisclaimerPage() {
           </aside>
 
           <div className="min-w-0 space-y-8 md:space-y-10">
+            {/* The id sits outside the animated card so jump links measure its resting place */}
             {sections.map((section, sectionIndex) => (
-              <section
-                key={section.id}
-                id={section.id}
-                className="scroll-mt-28 border border-border bg-white"
-                data-animate="up"
-              >
-                <header className="flex items-start gap-4 border-b border-border px-5 py-5 md:gap-5 md:px-8 md:py-6">
-                  <span
-                    aria-hidden
-                    className="mt-1.5 h-8 w-1 shrink-0 bg-brand md:mt-2 md:h-9"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-display text-xs font-medium tabular-nums tracking-[0.06em] text-brand">
-                      Section {String(sectionIndex + 1).padStart(2, '0')}
-                    </p>
-                    <h2 className="mt-1 font-display text-[clamp(1.35rem,2.5vw,1.75rem)] font-medium leading-[1.15] text-foreground">
-                      {section.title}
-                    </h2>
-                  </div>
-                </header>
+              <div key={section.id} id={section.id} className="scroll-mt-28">
+                <section
+                  className="border border-border bg-white"
+                  data-animate="up"
+                >
+                  <header className="flex items-start gap-4 border-b border-border px-5 py-5 md:gap-5 md:px-8 md:py-6">
+                    <span
+                      aria-hidden
+                      className="mt-1.5 h-8 w-1 shrink-0 bg-brand md:mt-2 md:h-9"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-display text-xs font-medium tabular-nums tracking-[0.06em] text-brand">
+                        Section {String(sectionIndex + 1).padStart(2, '0')}
+                      </p>
+                      <h2 className="mt-1 font-display text-[clamp(1.35rem,2.5vw,1.75rem)] font-medium leading-[1.15] text-foreground">
+                        {section.title}
+                      </h2>
+                    </div>
+                  </header>
 
-                <div className="space-y-8 px-5 py-6 md:space-y-10 md:px-8 md:py-8">
-                  {section.blocks.map((block, index) => {
-                    if (block.type === 'subsection') {
-                      return (
-                        <div key={`${section.id}-sub-${index}`}>
-                          <div className="flex items-start gap-2.5">
-                            <BrandArrow className="mt-1" />
-                            <h3 className="font-display text-lg font-medium text-foreground">
-                              {block.title}
-                            </h3>
+                  <div className="space-y-8 px-5 py-6 md:space-y-10 md:px-8 md:py-8">
+                    {section.blocks.map((block, index) => {
+                      if (block.type === 'subsection') {
+                        return (
+                          <div key={`${section.id}-sub-${index}`}>
+                            <div className="flex items-start gap-2.5">
+                              <BrandArrow className="mt-1" />
+                              <h3 className="font-display text-lg font-medium text-foreground">
+                                {block.title}
+                              </h3>
+                            </div>
+                            <div className="mt-3 space-y-4 pl-5.5 font-display text-base leading-[1.55] text-body">
+                              {block.paragraphs.map((paragraph) => (
+                                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                              ))}
+                            </div>
                           </div>
-                          <div className="mt-3 space-y-4 pl-5.5 font-display text-base leading-[1.55] text-body">
-                            {block.paragraphs.map((paragraph) => (
-                              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-                            ))}
-                          </div>
-                        </div>
-                      )
-                    }
+                        )
+                      }
 
-                    if (block.type === 'definitions') {
-                      return (
-                        <div key={`${section.id}-defs-${index}`}>
-                          <div className="flex items-start gap-2.5">
-                            <BrandArrow className="mt-1" />
-                            <h3 className="font-display text-lg font-medium text-foreground">
-                              {block.title}
-                            </h3>
-                          </div>
-                          <p className="mt-3 pl-5.5 font-display text-base leading-[1.55] text-body">
-                            {block.lead}
-                          </p>
-                          <dl className="mt-6 divide-y divide-border border border-border">
-                            {block.items.map((item) => (
-                              <div
-                                key={item.term}
-                                className="flex gap-3 bg-surface-muted/50 px-4 py-4 md:gap-4 md:px-5"
-                              >
-                                <BrandArrow />
-                                <div className="min-w-0">
-                                  <dt className="font-display text-sm font-semibold text-foreground md:text-base">
-                                    {item.term}
-                                  </dt>
-                                  <dd className="mt-1.5 font-display text-sm leading-normal text-body md:text-base md:leading-[1.55]">
-                                    {item.definition}
-                                  </dd>
+                      if (block.type === 'definitions') {
+                        return (
+                          <div key={`${section.id}-defs-${index}`}>
+                            <div className="flex items-start gap-2.5">
+                              <BrandArrow className="mt-1" />
+                              <h3 className="font-display text-lg font-medium text-foreground">
+                                {block.title}
+                              </h3>
+                            </div>
+                            <p className="mt-3 pl-5.5 font-display text-base leading-[1.55] text-body">
+                              {block.lead}
+                            </p>
+                            <dl className="mt-6 divide-y divide-border border border-border">
+                              {block.items.map((item) => (
+                                <div
+                                  key={item.term}
+                                  className="flex gap-3 bg-surface-muted/50 px-4 py-4 md:gap-4 md:px-5"
+                                >
+                                  <BrandArrow />
+                                  <div className="min-w-0">
+                                    <dt className="font-display text-sm font-semibold text-foreground md:text-base">
+                                      {item.term}
+                                    </dt>
+                                    <dd className="mt-1.5 font-display text-sm leading-normal text-body md:text-base md:leading-[1.55]">
+                                      {item.definition}
+                                    </dd>
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
-                          </dl>
-                        </div>
-                      )
-                    }
+                              ))}
+                            </dl>
+                          </div>
+                        )
+                      }
 
-                    return (
-                      <ParagraphBlock
-                        key={`${section.id}-p-${index}`}
-                        paragraphs={block.paragraphs}
-                        links={
-                          'links' in block
-                            ? (block.links as readonly LegalLink[] | undefined)
-                            : undefined
-                        }
-                      />
-                    )
-                  })}
-                </div>
-              </section>
+                      return (
+                        <ParagraphBlock
+                          key={`${section.id}-p-${index}`}
+                          paragraphs={block.paragraphs}
+                          links={
+                            'links' in block
+                              ? (block.links as readonly LegalLink[] | undefined)
+                              : undefined
+                          }
+                        />
+                      )
+                    })}
+                  </div>
+                </section>
+              </div>
             ))}
           </div>
         </div>

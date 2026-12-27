@@ -108,7 +108,7 @@ export function HomePresence({ markets, className }: HomePresenceProps) {
           </p>
           <h2 className="mt-2 max-w-[625px] font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.1] text-balance text-white md:mt-3">
             <span className="block">{titleLine1}</span>
-            <span className="block text-brand">{titleHighlight}</span>
+            <span className="block">{titleHighlight}</span>
           </h2>
         </header>
 

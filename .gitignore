@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Source footage (the site uses the extracted frames in hero_sequence)
+src/assets/videos/

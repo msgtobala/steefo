@@ -3,6 +3,7 @@ import {
   geoMercator,
   geoPath,
   type GeoPermissibleObjects,
+  type GeoStream,
 } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
@@ -58,6 +59,42 @@ const FILL_ACTIVE = '#801521'
 const FILL_HOVER = '#801521'
 const STROKE = '#565656'
 const STROKE_WIDTH = 0.5
+/** Outline points closer together than this (in map units) can't be seen */
+const MIN_POINT_GAP = 0.25
+
+type CountryShape = {
+  key: string
+  d: string
+  /** Set only for highlighted markets */
+  iso2: string | null
+  label: string | null
+  fillOnly: boolean
+}
+
+/** Drops outline points that land within MIN_POINT_GAP of the previous one. */
+function thinOutline(output: GeoStream): GeoStream {
+  let last: [number, number] | null = null
+  return {
+    point(x, y) {
+      if (last && Math.hypot(x - last[0], y - last[1]) < MIN_POINT_GAP) return
+      last = [x, y]
+      output.point(x, y)
+    },
+    lineStart() {
+      last = null
+      output.lineStart()
+    },
+    lineEnd() {
+      output.lineEnd()
+    },
+    polygonStart() {
+      output.polygonStart()
+    },
+    polygonEnd() {
+      output.polygonEnd()
+    },
+  }
+}
 
 function numericKey(id: string | number | undefined) {
   if (id == null || id === '') return ''
@@ -176,8 +213,9 @@ export function PresenceMap({
     }
   }, [])
 
-  const pathGen = useMemo(() => {
-    if (!countries?.length) return null
+  // Outlines are costly to build, so hovering must never recompute them.
+  const shapes = useMemo<CountryShape[]>(() => {
+    if (!countries?.length) return []
     const collection: FeatureCollection = {
       type: 'FeatureCollection',
       features: countries,
@@ -190,8 +228,53 @@ export function PresenceMap({
       ],
       collection,
     )
-    return geoPath(projection)
-  }, [countries])
+    const toPath = geoPath({
+      stream: (output) => projection.stream(thinOutline(output)),
+    }).digits(2)
+
+    const toShape = (
+      geo: CountryFeature,
+      key: string,
+      fillOnly: boolean,
+    ): CountryShape | null => {
+      const d = toPath(geo as GeoPermissibleObjects)
+      if (!d) return null
+      const iso2 = resolveIso2(geo, activeIsoByNumeric)
+      const active = iso2 != null && activeIsos.has(iso2)
+      return {
+        key,
+        d,
+        iso2: active ? iso2 : null,
+        label: active ? countryLabel(geo, iso2, labelByIso2) : null,
+        fillOnly,
+      }
+    }
+
+    return [
+      ...countries.map((geo, index) => {
+        // Siachen is also in the claim layer — skip its separate stroke.
+        const fillOnly =
+          indiaActive &&
+          geo.properties?.name != null &&
+          INDIA_BY_NAME.has(geo.properties.name)
+        // Index keeps keys unique: some territories share a numeric id
+        return toShape(geo, `${numericKey(geo.id)}-${index}`, fillOnly)
+      }),
+      // PoK / CoK fills on top — no strokes, so no internal gray lines
+      ...(indiaActive
+        ? indiaClaims.map((geo, index) =>
+            toShape(geo, `in-claim-${index}`, true),
+          )
+        : []),
+    ].filter((shape) => shape !== null)
+  }, [
+    countries,
+    indiaClaims,
+    indiaActive,
+    activeIsos,
+    activeIsoByNumeric,
+    labelByIso2,
+  ])
 
   function setTooltipFromEvent(
     event: MouseEvent<SVGPathElement>,
@@ -219,18 +302,9 @@ export function PresenceMap({
     setTooltip(null)
   }
 
-  function renderPath(
-    geo: CountryFeature,
-    key: string,
-    { fillOnly = false }: { fillOnly?: boolean } = {},
-  ) {
-    if (!pathGen) return null
-    const iso2 = resolveIso2(geo, activeIsoByNumeric)
-    const active = iso2 != null && activeIsos.has(iso2)
+  function renderShape({ key, d, iso2, label, fillOnly }: CountryShape) {
+    const active = iso2 != null
     const hovered = active && iso2 === hoveredIso2
-    const label = active ? countryLabel(geo, iso2, labelByIso2) : null
-    const d = pathGen(geo as GeoPermissibleObjects)
-    if (!d) return null
 
     return (
       <path
@@ -243,8 +317,10 @@ export function PresenceMap({
         strokeWidth={fillOnly ? 0 : STROKE_WIDTH}
         strokeMiterlimit={10}
         className={cn(
-          'outline-none transition-colors duration-200',
-          active ? 'cursor-pointer' : 'pointer-events-none',
+          'outline-none',
+          active
+            ? 'cursor-pointer transition-colors duration-200'
+            : 'pointer-events-none',
         )}
         aria-label={label ?? undefined}
         onMouseEnter={
@@ -298,33 +374,7 @@ export function PresenceMap({
           className="block h-auto w-full overflow-hidden"
           aria-hidden
         >
-          {pathGen
-            ? countries.map((geo, index) => {
-                // Siachen is also in the claim layer — skip its separate stroke.
-                const fillOnly =
-                  indiaActive &&
-                  geo.properties?.name != null &&
-                  INDIA_BY_NAME.has(geo.properties.name)
-                return renderPath(
-                  geo,
-                  numericKey(geo.id) ||
-                    geo.properties?.name ||
-                    `country-${index}`,
-                  { fillOnly },
-                )
-              })
-            : null}
-
-          {/* PoK / CoK fills on top — no strokes, so no internal gray lines */}
-          {pathGen && indiaActive
-            ? indiaClaims.map((geo, index) =>
-                renderPath(
-                  geo,
-                  `in-claim-${geo.properties?.name ?? index}`,
-                  { fillOnly: true },
-                ),
-              )
-            : null}
+          {shapes.map(renderShape)}
         </svg>
       )}
 

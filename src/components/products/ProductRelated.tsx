@@ -83,6 +83,8 @@ export function ProductRelated({
               <div className="motion-media h-[220px] w-full md:h-[340px]">
                 {item.image ? (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={images[item.image]}
                     alt={item.title}
                     className="motion-zoom size-full object-cover"

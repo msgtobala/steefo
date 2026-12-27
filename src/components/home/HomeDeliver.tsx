@@ -172,6 +172,8 @@ export function HomeDeliver({ items, className }: HomeDeliverProps) {
                   >
                     {src ? (
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={src}
                         alt=""
                         className="size-full object-cover"

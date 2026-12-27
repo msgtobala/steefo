@@ -55,6 +55,8 @@ export function InsightCard({
           )}
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={images[image]}
             alt=""
             className="motion-zoom size-full object-cover"

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { createFrameSequence } from '../../lib/frame-sequence'
 import { gsap, prefersReducedMotion, registerGsap } from '../../lib/gsap'
+import { markHeroReady } from '../../lib/hero-ready'
 import { heroFrames } from '../../resources/images'
 import { homeStrings } from '../../resources/home_strings'
 import { cn } from '../../utils'
@@ -10,10 +11,10 @@ import { cn } from '../../utils'
 const MOBILE_FRAMES_QUERY = '(max-width: 639px) and (orientation: portrait)'
 
 /** Pinned scroll length, in viewport heights. */
-const PIN_SCREENS = 3
+const PIN_SCREENS = 5
 
 /** The title finishes here; the footage plays on for the rest of the pin. */
-const TITLE_END = 0.55
+const TITLE_END = 0.33
 
 export type HomeHeroProps = {
   className?: string
@@ -68,6 +69,7 @@ export function HomeHero({ className }: HomeHeroProps) {
         window.matchMedia(MOBILE_FRAMES_QUERY).matches
           ? heroFrames.mobile
           : heroFrames.desktop,
+        markHeroReady,
       )
 
       const state = { progress: 0 }
@@ -140,7 +142,7 @@ export function HomeHero({ className }: HomeHeroProps) {
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-black/20"
+        className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"
       />
 
       <div className="relative z-[1] flex h-full flex-col items-center justify-end px-6 pb-[22vh] text-center md:pb-[26vh]">

@@ -77,6 +77,8 @@ export function ProductFeatures({
           data-animate="right"
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={images.featureImage}
             alt={productsStrings.featuresMediaAriaLabel}
             className="motion-zoom size-full object-cover object-center"

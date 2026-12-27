@@ -49,6 +49,8 @@ export function AboutQuality({
           data-animate="scale"
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={images.aboutCapabilities}
             alt={aboutStrings.qualityMediaAriaLabel}
             className="motion-zoom size-full object-cover"

@@ -260,6 +260,8 @@ export function HomeProducts({ products, className }: HomeProductsProps) {
                 >
                   {product.image ? (
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={images[product.image]}
                       alt={product.title}
                       className="motion-zoom size-full object-cover"

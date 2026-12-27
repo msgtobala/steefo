@@ -6,6 +6,7 @@ import { Header } from './Header'
 import { WhatsAppFloat } from './WhatsAppFloat'
 import { IntroReveal } from './IntroReveal'
 import { SubscribeBanner } from './SubscribeBanner'
+import { scrollToTop, startSmoothScroll } from '../../lib/smooth-scroll'
 import { cn } from '../../utils/cn'
 
 /**
@@ -15,6 +16,7 @@ import { cn } from '../../utils/cn'
  * - Shared SubscribeBanner + footer gap on every page
  * - Footer is full-bleed and stacks on mobile/tablet
  * - WhatsApp float stays visible; opens WhatsApp Web Business in a new tab
+ * - Page scrolling is eased (Lenis) unless reduced motion is requested
  * - Scroll always starts at top (reload + route change)
  */
 export function Layout() {
@@ -27,8 +29,10 @@ export function Layout() {
     }
   }, [])
 
+  useEffect(() => startSmoothScroll(), [])
+
   useEffect(() => {
-    window.scrollTo(0, 0)
+    scrollToTop()
   }, [pathname])
 
   return (

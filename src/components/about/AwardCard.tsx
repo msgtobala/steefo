@@ -22,6 +22,8 @@ export function AwardCard({ image, className, ...rest }: AwardCardProps) {
       {...rest}
     >
       <img
+        loading="lazy"
+        decoding="async"
         src={images[image]}
         alt={aboutStrings.awardMediaAriaLabel}
         className="size-full object-contain"

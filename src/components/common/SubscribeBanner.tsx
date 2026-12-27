@@ -106,11 +106,11 @@ export function SubscribeBanner({ className }: SubscribeBannerProps) {
       <Container className="grid grid-cols-1 items-center gap-10 py-12 md:gap-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-16 lg:py-0">
         <div className="flex max-w-[560px] flex-col gap-6 py-4 lg:py-16">
           <h2
-            className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em] text-balance"
+            className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em] text-balance text-white"
             data-subscribe-copy
           >
             {subscribe.titleBefore}
-            <span className="text-brand">{subscribe.titleHighlight}</span>
+            {subscribe.titleHighlight}
           </h2>
           <p
             className="max-w-[420px] font-display text-base leading-[1.3] text-white/80"
@@ -159,8 +159,12 @@ export function SubscribeBanner({ className }: SubscribeBannerProps) {
           data-subscribe-visual
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={images.subscribeBanner}
             alt={subscribe.bannerAriaLabel}
+            width={1013}
+            height={707}
             className="motion-zoom h-auto w-full object-contain object-bottom lg:max-h-[520px]"
           />
         </div>

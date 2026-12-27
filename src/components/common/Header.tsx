@@ -5,6 +5,7 @@ import { commonStrings } from '../../resources/common_strings'
 import { images } from '../../resources/images'
 import { Button } from '../ui'
 import { Container } from './Container'
+import { lockScroll } from '../../lib/smooth-scroll'
 import { cn } from '../../utils/cn'
 
 const { routes } = uiConstants
@@ -86,11 +87,11 @@ export function Header({ className }: HeaderProps) {
     }
 
     document.addEventListener('keydown', onKeyDown)
-    document.body.style.overflow = 'hidden'
+    const unlockScroll = lockScroll()
 
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = ''
+      unlockScroll()
     }
   }, [menuOpen])
 

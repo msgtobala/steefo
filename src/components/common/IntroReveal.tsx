@@ -6,9 +6,14 @@ import {
   registerGsap,
   ScrollTrigger,
 } from '../../lib/gsap'
+import { whenHeroReady } from '../../lib/hero-ready'
+import { lockScroll } from '../../lib/smooth-scroll'
 import { images } from '../../resources/images'
 import { commonStrings } from '../../resources/common_strings'
 import { cn } from '../../utils/cn'
+
+/** Longest the splash holds for hero frames; the ~2s opening plays after this. */
+const MAX_HOLD_MS = 6000
 
 const CLOSED = { openY: 0, openX: 0, tip: 0.04 }
 const LINE = { openY: 0.01, openX: 0.94, tip: 0.045 }
@@ -114,11 +119,10 @@ export function IntroReveal({ className, onComplete }: IntroRevealProps) {
       const pattern = patternRef.current
       if (!root || !hole || !logo || !pattern) return
 
-      const prevOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
+      const unlockScroll = lockScroll()
 
       const finish = () => {
-        document.body.style.overflow = prevOverflow
+        unlockScroll()
         setActive(false)
         onComplete?.()
         ScrollTrigger.refresh()
@@ -138,7 +142,7 @@ export function IntroReveal({ className, onComplete }: IntroRevealProps) {
         })
         return () => {
           tween.kill()
-          document.body.style.overflow = prevOverflow
+          unlockScroll()
         }
       }
 
@@ -190,6 +194,33 @@ export function IntroReveal({ className, onComplete }: IntroRevealProps) {
         ease: 'power2.inOut',
         onUpdate: sync,
       })
+      // Hold here, logo gently pulsing, until the hero can be scrubbed
+      let heroReady = false
+      let pulse: gsap.core.Tween | undefined
+      let cancelled = false
+      tl.call(() => {
+        if (heroReady) return
+        tl.pause()
+        pulse = gsap.to(logo, {
+          opacity: 0.45,
+          duration: 0.8,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        })
+      })
+      void whenHeroReady(MAX_HOLD_MS).then(() => {
+        heroReady = true
+        if (cancelled || !pulse) return
+        pulse.kill()
+        gsap.to(logo, {
+          opacity: 1,
+          duration: 0.2,
+          onComplete: () => {
+            tl.play()
+          },
+        })
+      })
       tl.to(
         logo,
         { opacity: 0, scale: 0.97, duration: 0.32, ease: 'power2.in' },
@@ -221,9 +252,11 @@ export function IntroReveal({ className, onComplete }: IntroRevealProps) {
       window.addEventListener('resize', onResize)
 
       return () => {
+        cancelled = true
+        pulse?.kill()
         tl.kill()
         window.removeEventListener('resize', onResize)
-        document.body.style.overflow = prevOverflow
+        unlockScroll()
       }
     },
     { dependencies: [active], scope: rootRef },

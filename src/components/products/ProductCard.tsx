@@ -49,6 +49,8 @@ export function ProductCard({
         >
           {image ? (
             <img
+              loading="lazy"
+              decoding="async"
               src={images[image]}
               alt={title}
               className="motion-zoom size-full object-cover"

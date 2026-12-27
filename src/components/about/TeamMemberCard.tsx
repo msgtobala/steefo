@@ -28,6 +28,8 @@ export function TeamMemberCard({
       <div className="motion-media aspect-square w-full max-w-[330px]">
         {image ? (
           <img
+            loading="lazy"
+            decoding="async"
             src={images[image]}
             alt={name}
             width={1254}

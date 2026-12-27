@@ -33,6 +33,8 @@ export function CapabilityCard({
     >
       <div className="motion-media absolute inset-0">
         <img
+          loading="lazy"
+          decoding="async"
           src={images[image]}
           alt=""
           className="capability-gloss size-full object-cover"
