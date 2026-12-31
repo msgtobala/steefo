@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bar cross-section">
+<path id="Vector" d="M60 118C92.0325 118 118 92.0325 118 60C118 27.9675 92.0325 2 60 2C27.9675 2 2 27.9675 2 60C2 92.0325 27.9675 118 60 118Z" fill="#A0686A"/>
+<path id="Vector_2" d="M60 104C84.3005 104 104 84.3005 104 60C104 35.6995 84.3005 16 60 16C35.6995 16 16 35.6995 16 60C16 84.3005 35.6995 104 60 104Z" fill="#C8322B"/>
+<path id="Vector_3" d="M60 34V10M60 86V110M34 60H10M86 60H110M54 16L60 9L66 16M54 104L60 111L66 104M16 54L9 60L16 66M104 54L111 60L104 66" stroke-width="2" stroke="white"/>
+</g>
+</svg>

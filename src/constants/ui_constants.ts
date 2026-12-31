@@ -53,6 +53,12 @@ export const uiConstants = {
     leadership: 'leadership',
     certifications: 'certifications',
     globalPresence: 'global-presence',
+    productOverview: 'overview',
+    productProcess: 'how-it-works',
+    productFeatures: 'key-features',
+    productSpecifications: 'specifications',
+    productApplications: 'applications',
+    productQuote: 'get-a-quote',
   },
 } as const
 

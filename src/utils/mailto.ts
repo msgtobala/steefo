@@ -16,5 +16,6 @@ export function buildMailto({
   to = uiConstants.contact.email,
 }: MailtoOptions): string {
   const params = new URLSearchParams({ subject, body })
-  return `mailto:${to}?${params.toString()}`
+  // Mail apps show form-style "+" literally, so spaces must be %20
+  return `mailto:${to}?${params.toString().replace(/\+/g, '%20')}`
 }

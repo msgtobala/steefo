@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Container } from '../common'
 import { images, type ImageKey } from '../../resources/images'
 import { productsStrings } from '../../resources/products_strings'
@@ -8,18 +9,21 @@ export type ProductHeroProps = {
   title: string
   subtitle: string
   image?: ImageKey
+  /** CTAs under the subtitle. */
+  actions?: ReactNode
   className?: string
 }
 
 /**
- * Product hero — Figma 1:3251
- * Eyebrow + title + subtitle + full-width media.
+ * Product hero — Figma 2024:190
+ * Eyebrow + title + subtitle + CTAs + full-width media.
  */
 export function ProductHero({
   productNumber,
   title,
   subtitle,
   image,
+  actions,
   className,
 }: ProductHeroProps) {
   return (
@@ -33,19 +37,27 @@ export function ProductHero({
         {productNumber}
       </p>
       <h1
-        className="mt-3 max-w-[711px] font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-none tracking-[-0.0556em] text-balance text-foreground"
+        className="mt-5 max-w-[1043px] font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-none tracking-[-0.0556em] text-balance text-foreground"
         data-animate-hero
       >
         {title}
       </h1>
       <p
-        className="mt-6 max-w-[608px] font-display text-base leading-[1.3] text-body md:mt-8 md:text-lg"
+        className="mt-5 max-w-[620px] font-display text-lg leading-[1.2] text-body md:text-xl md:leading-[1.2]"
         data-animate-hero
       >
         {subtitle}
       </p>
+      {actions ? (
+        <div
+          className="mt-7 flex flex-wrap items-center justify-center gap-4"
+          data-animate-hero
+        >
+          {actions}
+        </div>
+      ) : null}
       <div
-        className="motion-media group mt-8 h-[280px] w-full md:mt-10 md:h-[460px] lg:h-[566px]"
+        className="motion-media group mt-10 h-[280px] w-full md:mt-12 md:h-[460px] lg:h-[566px]"
         data-animate-hero
       >
         {image ? (

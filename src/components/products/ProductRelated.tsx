@@ -23,7 +23,7 @@ export type ProductRelatedProps = {
 const CARD_GAP_PX = 20
 
 /**
- * Related products — Figma “You may also need”
+ * Related products — Figma 2024:554
  * Horizontal cards + prev/next controls.
  */
 export function ProductRelated({
@@ -46,12 +46,12 @@ export function ProductRelated({
   }
 
   return (
-    <div className={cn('pb-4 md:pb-8', className)} data-animate-section>
+    <div className={cn('py-16 md:py-24 lg:py-30', className)} data-animate-section>
       <Container>
-        <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
+        <div className="mb-8 flex items-end justify-between gap-6 lg:mb-10">
           <div data-animate="left">
             <p className="text-eyebrow">{eyebrow}</p>
-            <h2 className="mt-2 max-w-[475px] font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.1] text-foreground">
+            <h2 className="mt-3 max-w-[475px] font-display text-[clamp(1.75rem,4vw,2.5rem)] font-normal leading-[1.1] tracking-[-0.025em] text-foreground">
               {title}
             </h2>
           </div>
@@ -98,7 +98,7 @@ export function ProductRelated({
                   />
                 )}
               </div>
-              <h3 className="font-display text-xl font-medium leading-[1.3] text-foreground transition-colors group-hover:text-brand md:text-[26px] md:leading-[26px]">
+              <h3 className="font-display text-2xl font-normal leading-[1.1] tracking-[-1px] text-foreground transition-colors group-hover:text-brand">
                 {item.title}
               </h3>
             </Link>

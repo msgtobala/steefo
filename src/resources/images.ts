@@ -28,6 +28,24 @@ import productTurnkeySolutions from '../assets/images/products/turnkey_solutions
 import productTurnkeySolutionsBanner from '../assets/images/products/turnkey_solutions_for_steel_plants_banner.webp'
 import productWireRodLines from '../assets/images/products/wire_rod_lines.webp'
 import productWireRodLinesBanner from '../assets/images/products/wire_rod_lines_banner.webp'
+import productFlowCardActive from '../assets/images/products/common/flow_card_active.svg'
+import productProcessCircuitLines from '../assets/images/products/common/process_circuit_lines.svg'
+import tmtHeroBanner from '../assets/images/products/rolling_mill_tmt_bar/hero_banner.webp'
+import tmtOverview from '../assets/images/products/rolling_mill_tmt_bar/overview.webp'
+import tmtCapacity from '../assets/images/products/rolling_mill_tmt_bar/capacity.webp'
+import tmtSpeedLines from '../assets/images/products/rolling_mill_tmt_bar/speed_lines.svg'
+import tmtDiagramQuenching from '../assets/images/products/rolling_mill_tmt_bar/diagram_quenching.svg'
+import tmtDiagramSelfTempering from '../assets/images/products/rolling_mill_tmt_bar/diagram_self_tempering.svg'
+import tmtDiagramFinalCooling from '../assets/images/products/rolling_mill_tmt_bar/diagram_final_cooling.svg'
+import tmtApplicationBuildings from '../assets/images/products/rolling_mill_tmt_bar/application_buildings.webp'
+import tmtApplicationBridges from '../assets/images/products/rolling_mill_tmt_bar/application_bridges_highways.webp'
+import tmtApplicationEarthquake from '../assets/images/products/rolling_mill_tmt_bar/application_earthquake_zones.webp'
+import tmtApplicationDams from '../assets/images/products/rolling_mill_tmt_bar/application_dams_heavy_works.webp'
+import sectionHeroBanner from '../assets/images/products/rolling_mill_section/hero_banner.webp'
+import sectionOverview from '../assets/images/products/rolling_mill_section/overview.webp'
+import sectionDiagramBeam from '../assets/images/products/rolling_mill_section/diagram_beam.svg'
+import sectionDiagramChannel from '../assets/images/products/rolling_mill_section/diagram_channel.svg'
+import sectionDiagramAngle from '../assets/images/products/rolling_mill_section/diagram_angle.svg'
 import joinTeam from '../assets/images/common/join_team.webp'
 import subscribeBanner from '../assets/images/common/subscribe_banner.webp'
 import heroIntroBg from '../assets/images/home/hero_intro_bg.svg'
@@ -52,7 +70,7 @@ import insight06 from '../assets/images/insights/insight_06.webp'
 import insight07 from '../assets/images/insights/insight_07.webp'
 
 /**
- * Central image registry — files live under `src/assets/images/{brand,home,about,insights,common}`.
+ * Central image registry — files live under `src/assets/images/{brand,home,about,products,insights,common}`.
  * Import images only from here (never from `assets/` directly in components).
  */
 export const images = {
@@ -86,6 +104,24 @@ export const images = {
   productWireRodLinesBanner,
   productTurnkeySolutions,
   productTurnkeySolutionsBanner,
+  productFlowCardActive,
+  productProcessCircuitLines,
+  tmtHeroBanner,
+  tmtOverview,
+  tmtCapacity,
+  tmtSpeedLines,
+  tmtDiagramQuenching,
+  tmtDiagramSelfTempering,
+  tmtDiagramFinalCooling,
+  tmtApplicationBuildings,
+  tmtApplicationBridges,
+  tmtApplicationEarthquake,
+  tmtApplicationDams,
+  sectionHeroBanner,
+  sectionOverview,
+  sectionDiagramBeam,
+  sectionDiagramChannel,
+  sectionDiagramAngle,
   heroIntroBg,
   homePresenceBg,
   homeStatsBg,

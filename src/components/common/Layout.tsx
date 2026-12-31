@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { matchPath, Outlet, useLocation } from 'react-router-dom'
 import { uiConstants } from '../../constants/ui_constants'
+import { getProductDetail } from '../../pages/products/details'
+import { getProductById } from '../../pages/products/products.config'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { WhatsAppFloat } from './WhatsAppFloat'
@@ -17,7 +19,8 @@ import { cn } from '../../utils/cn'
  * App shell aligned to Figma Home Page 2:45 (1440 artboard).
  * - Header is fixed overlay (desktop 1130×80; compact bar + menu on smaller screens)
  * - Pages own their own Container / section layout
- * - Shared SubscribeBanner + footer gap on every page
+ * - Shared SubscribeBanner + footer gap, except on product pages that carry
+ *   their own quote band
  * - Footer is full-bleed and stacks on mobile/tablet
  * - WhatsApp float stays visible; opens WhatsApp Web Business in a new tab
  * - Page scrolling is eased (Lenis) unless reduced motion is requested
@@ -62,6 +65,15 @@ export function Layout() {
     if (pathname === uiConstants.routes.home && hash) introPlayed.current = true
   }, [pathname, hash])
 
+  const productMatch = matchPath(
+    `${uiConstants.routes.products}/:productId`,
+    pathname,
+  )
+  const product = getProductById(productMatch?.params.productId ?? '')
+  const hasOwnQuoteBand = product
+    ? getProductDetail(product.id) !== undefined
+    : false
+
   return (
     <div className="relative flex min-h-svh flex-col overflow-x-clip font-display">
       {showIntro ? (
@@ -78,9 +90,11 @@ export function Layout() {
       >
         <Outlet />
         {/* Figma mid-page CTA + ~100px white gap before footer */}
-        <div className="mt-16 pb-20 md:mt-24 md:pb-[100px]">
-          <SubscribeBanner />
-        </div>
+        {hasOwnQuoteBand ? null : (
+          <div className="mt-16 pb-20 md:mt-24 md:pb-[100px]">
+            <SubscribeBanner />
+          </div>
+        )}
       </main>
       <Footer />
       <WhatsAppFloat />

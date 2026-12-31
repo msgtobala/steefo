@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="958" viewBox="0 0 1440 958" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circuit lines" clip-path="url(#clip0_0_14)">
+<path id="Vector" d="M0 60H180V270H0M1440 40H1220V180H1440M420 0V40H700V0M980 0V80H1120V0M0 908H300V958M1440 898H1100V958" stroke="#262626"/>
+<path id="Vector_2" d="M180 120V164M1240 180H1284M120 908H164M1300 898H1344" stroke-width="2" stroke="#801521"/>
+</g>
+<defs>
+<clipPath id="clip0_0_14">
+<rect width="1440" height="958" fill="white"/>
+</clipPath>
+</defs>
+</svg>

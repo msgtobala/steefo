@@ -14,14 +14,17 @@ import {
 } from './button-clip'
 import { cn } from '../../utils/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'inverse' | 'outline'
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'inverse' | 'outline' | 'outlineInverse'
 
 type ButtonCutCorners = ButtonCorner | ButtonCorner[] | 'none'
 
 type CommonButtonProps = {
   variant?: ButtonVariant
-  /** `sm` matches the 126×40 header CTA; `md` is the default page CTA. */
-  size?: 'sm' | 'md'
+  /**
+   * `sm` matches the 126×40 header CTA; `md` is the default page CTA.
+   * `cta` / `ctaWide` are the 40px product CTAs (12px / 24px side padding).
+   */
+  size?: 'sm' | 'md' | 'cta' | 'ctaWide'
   /**
    * Which corner(s) receive the diagonal cutout.
    * Defaults follow Figma: primary/tertiary → top-right, secondary → bottom-left.
@@ -59,6 +62,7 @@ const VARIANT_DEFAULT_CORNERS: Record<ButtonVariant, ButtonCorner[]> = {
   tertiary: ['top-right'],
   inverse: ['top-right'],
   outline: ['top-right'],
+  outlineInverse: ['top-right'],
 }
 
 function ArrowRightIcon({ className }: { className?: string }) {
@@ -95,6 +99,8 @@ const controlBaseClass = cn(
 const sizeClass = {
   sm: 'h-10 gap-0 px-5 py-0 font-display text-[12px] font-normal',
   md: 'px-7 py-[11px]',
+  cta: 'h-10 px-3 font-display',
+  ctaWide: 'h-10 px-6 font-display',
 } as const
 
 const variantClass: Record<ButtonVariant, { shell?: string; control: string }> =
@@ -129,6 +135,15 @@ const variantClass: Record<ButtonVariant, { shell?: string; control: string }> =
         'bg-surface text-foreground',
         'hover:bg-surface-muted',
         'active:bg-surface-subtle',
+      ),
+    },
+    /** White outline on brand-colored surfaces. */
+    outlineInverse: {
+      shell: 'bg-surface',
+      control: cn(
+        'bg-brand text-brand-foreground',
+        'hover:bg-brand-hover',
+        'active:bg-brand-hover',
       ),
     },
     /** White CTA for brand-colored surfaces (header). */

@@ -144,6 +144,8 @@
   --color-subtle-foreground: #8f8f8f; /* Light_Gray — meta / captions */
   --color-label-muted: #bcbcbc; /* role labels, stat labels */
   --color-muted-on-dark: #a3a3a3; /* feature copy on black */
+  --color-soft-on-dark: #cfcfcf; /* Product detail copy on black */
+  --color-caption: #5f5f5f; /* Product spec notes on white */
   --color-placeholder-faint: rgb(129 129 129 / 0.4); /* Contact form hints */
   --color-inverse: #ffffff;
 
