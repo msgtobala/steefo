@@ -1,5 +1,6 @@
 import type { IconKey } from '../../../resources/icons'
 import type { ImageKey } from '../../../resources/images'
+import type { ProductCatalogId } from '../../../resources/products_strings'
 
 /** Title + supporting line — the building block of every detail section. */
 export type ProductDetailItem = {
@@ -23,7 +24,12 @@ export type ProductImageItem = ProductDetailItem & { image: ImageKey }
 
 export type ProductIconItem = ProductDetailItem & { icon: IconKey }
 
-export type ProductSpecValue = { label: string; value: string }
+export type ProductSpecValue = {
+  label: string
+  value: string
+  /** Value font size in px on the 1440 artboard; scales down below it. */
+  size?: number
+}
 
 /** Everything a product detail page renders, section by section. */
 export type ProductDetail = {
@@ -72,11 +78,7 @@ export type ProductDetail = {
     }
     accent: ProductSpecValue & ({ image: ImageKey } | { icon: IconKey })
     list: { title: string; items: ProductDetailItem[] }
-    highlight: ProductSpecValue & {
-      icon: IconKey
-      /** Smaller value, for wording longer than a short figure. */
-      compact?: boolean
-    }
+    highlight: ProductSpecValue & { icon: IconKey }
     custom: { title: string; body: string; items: ProductDetailItem[] }
   }
   applications: {
@@ -88,4 +90,6 @@ export type ProductDetail = {
     suits: ProductDetailItem[]
   }
   quote: { title: string; body: string }
+  /** Related product order, when it differs from the catalog. */
+  related?: ProductCatalogId[]
 }

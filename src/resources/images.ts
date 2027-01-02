@@ -23,11 +23,8 @@ import featureImage from '../assets/images/projects/feature_image.webp'
 import productInductionFurnace from '../assets/images/products/induction_furnace.webp'
 import productRollingMillSection from '../assets/images/products/rolling_mill_for_section.webp'
 import productRollingMillTmt from '../assets/images/products/rolling_mill_for_TMT_bars.webp'
-import productRollingMillTmtBanner from '../assets/images/products/rolling_mill_for_TMT_bars_banner.webp'
 import productTurnkeySolutions from '../assets/images/products/turnkey_solutions_for_steel_plants.webp'
-import productTurnkeySolutionsBanner from '../assets/images/products/turnkey_solutions_for_steel_plants_banner.webp'
 import productWireRodLines from '../assets/images/products/wire_rod_lines.webp'
-import productWireRodLinesBanner from '../assets/images/products/wire_rod_lines_banner.webp'
 import productFlowCardActive from '../assets/images/products/common/flow_card_active.svg'
 import productProcessCircuitLines from '../assets/images/products/common/process_circuit_lines.svg'
 import tmtHeroBanner from '../assets/images/products/rolling_mill_tmt_bar/hero_banner.webp'
@@ -46,6 +43,37 @@ import sectionOverview from '../assets/images/products/rolling_mill_section/over
 import sectionDiagramBeam from '../assets/images/products/rolling_mill_section/diagram_beam.svg'
 import sectionDiagramChannel from '../assets/images/products/rolling_mill_section/diagram_channel.svg'
 import sectionDiagramAngle from '../assets/images/products/rolling_mill_section/diagram_angle.svg'
+import sectionApplicationIndustrialBuildings from '../assets/images/products/rolling_mill_section/application_industrial_buildings.webp'
+import sectionApplicationBridges from '../assets/images/products/rolling_mill_section/application_bridges.webp'
+import sectionApplicationTransmissionTowers from '../assets/images/products/rolling_mill_section/application_transmission_towers.webp'
+import sectionApplicationVehiclesMachinery from '../assets/images/products/rolling_mill_section/application_vehicles_machinery.webp'
+import furnaceHeroBanner from '../assets/images/products/induction_furnaces/hero_banner.webp'
+import furnaceOverview from '../assets/images/products/induction_furnaces/overview.webp'
+import furnaceDiagramMagneticField from '../assets/images/products/induction_furnaces/diagram_magnetic_field.svg'
+import furnaceDiagramHeatInMetal from '../assets/images/products/induction_furnaces/diagram_heat_in_metal.svg'
+import furnaceDiagramSelfStirring from '../assets/images/products/induction_furnaces/diagram_self_stirring.svg'
+import furnaceApplicationBillets from '../assets/images/products/induction_furnaces/application_billets.webp'
+import furnaceApplicationConstructionSteel from '../assets/images/products/induction_furnaces/application_construction_steel.webp'
+import furnaceApplicationSteelCastings from '../assets/images/products/induction_furnaces/application_steel_castings.webp'
+import furnaceApplicationAlloySteels from '../assets/images/products/induction_furnaces/application_alloy_steels.webp'
+import wireRodHeroBanner from '../assets/images/products/wire_rod_lines/hero_banner.webp'
+import wireRodOverview from '../assets/images/products/wire_rod_lines/overview.webp'
+import wireRodDiagramWaterCooling from '../assets/images/products/wire_rod_lines/diagram_water_cooling.svg'
+import wireRodDiagramLayingLoops from '../assets/images/products/wire_rod_lines/diagram_laying_loops.svg'
+import wireRodDiagramFinishedCoil from '../assets/images/products/wire_rod_lines/diagram_finished_coil.svg'
+import wireRodApplicationDrawnWire from '../assets/images/products/wire_rod_lines/application_drawn_wire.webp'
+import wireRodApplicationFasteners from '../assets/images/products/wire_rod_lines/application_fasteners.webp'
+import wireRodApplicationWeldedMesh from '../assets/images/products/wire_rod_lines/application_welded_mesh.webp'
+import wireRodApplicationSpringsRopes from '../assets/images/products/wire_rod_lines/application_springs_ropes.webp'
+import turnkeyHeroBanner from '../assets/images/products/turnkey_solutions_for_steel_plants/hero_banner.webp'
+import turnkeyOverview from '../assets/images/products/turnkey_solutions_for_steel_plants/overview.webp'
+import turnkeyDiagramMelt from '../assets/images/products/turnkey_solutions_for_steel_plants/diagram_melt.svg'
+import turnkeyDiagramCast from '../assets/images/products/turnkey_solutions_for_steel_plants/diagram_cast.svg'
+import turnkeyDiagramRoll from '../assets/images/products/turnkey_solutions_for_steel_plants/diagram_roll.svg'
+import turnkeyApplicationNewSteelPlants from '../assets/images/products/turnkey_solutions_for_steel_plants/application_new_steel_plants.webp'
+import turnkeyApplicationTmtBarProducers from '../assets/images/products/turnkey_solutions_for_steel_plants/application_tmt_bar_producers.webp'
+import turnkeyApplicationPlantExpansion from '../assets/images/products/turnkey_solutions_for_steel_plants/application_plant_expansion.webp'
+import turnkeyApplicationPlantModernisation from '../assets/images/products/turnkey_solutions_for_steel_plants/application_plant_modernisation.webp'
 import joinTeam from '../assets/images/common/join_team.webp'
 import subscribeBanner from '../assets/images/common/subscribe_banner.webp'
 import heroIntroBg from '../assets/images/home/hero_intro_bg.svg'
@@ -97,13 +125,10 @@ export const images = {
   capability04,
   featureImage,
   productRollingMillTmt,
-  productRollingMillTmtBanner,
   productRollingMillSection,
   productInductionFurnace,
   productWireRodLines,
-  productWireRodLinesBanner,
   productTurnkeySolutions,
-  productTurnkeySolutionsBanner,
   productFlowCardActive,
   productProcessCircuitLines,
   tmtHeroBanner,
@@ -122,6 +147,37 @@ export const images = {
   sectionDiagramBeam,
   sectionDiagramChannel,
   sectionDiagramAngle,
+  sectionApplicationIndustrialBuildings,
+  sectionApplicationBridges,
+  sectionApplicationTransmissionTowers,
+  sectionApplicationVehiclesMachinery,
+  furnaceHeroBanner,
+  furnaceOverview,
+  furnaceDiagramMagneticField,
+  furnaceDiagramHeatInMetal,
+  furnaceDiagramSelfStirring,
+  furnaceApplicationBillets,
+  furnaceApplicationConstructionSteel,
+  furnaceApplicationSteelCastings,
+  furnaceApplicationAlloySteels,
+  wireRodHeroBanner,
+  wireRodOverview,
+  wireRodDiagramWaterCooling,
+  wireRodDiagramLayingLoops,
+  wireRodDiagramFinishedCoil,
+  wireRodApplicationDrawnWire,
+  wireRodApplicationFasteners,
+  wireRodApplicationWeldedMesh,
+  wireRodApplicationSpringsRopes,
+  turnkeyHeroBanner,
+  turnkeyOverview,
+  turnkeyDiagramMelt,
+  turnkeyDiagramCast,
+  turnkeyDiagramRoll,
+  turnkeyApplicationNewSteelPlants,
+  turnkeyApplicationTmtBarProducers,
+  turnkeyApplicationPlantExpansion,
+  turnkeyApplicationPlantModernisation,
   heroIntroBg,
   homePresenceBg,
   homeStatsBg,

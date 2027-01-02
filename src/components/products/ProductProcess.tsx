@@ -135,14 +135,9 @@ export function ProductProcess({
                 className="flex items-center gap-6"
                 data-animate="scale"
               >
-                <img
-                  loading="lazy"
-                  src={images[item.image]}
-                  alt=""
-                  width={120}
-                  height={120}
-                  className="shrink-0"
-                />
+                <div className="flex size-[120px] shrink-0 items-center justify-center">
+                  <img loading="lazy" src={images[item.image]} alt="" />
+                </div>
                 <div className="flex min-w-0 flex-col gap-1.5">
                   <h4 className="font-display text-lg font-medium leading-[1.3] text-white">
                     {item.title}

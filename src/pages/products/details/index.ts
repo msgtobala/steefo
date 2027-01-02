@@ -1,14 +1,18 @@
 import type { ProductCatalogId } from '../../../resources/products_strings'
+import { inductionFurnaces } from './inductionFurnaces.config'
 import type { ProductDetail } from './productDetail.types'
+import { rollingMillSection } from './rollingMillSection.config'
 import { rollingMillTmtBar } from './rollingMillTmtBar.config'
+import { turnkeySolutions } from './turnkeySolutions.config'
+import { wireRodLines } from './wireRodLines.config'
 
-/** Products with a full detail design; the rest use the shared layout. */
-const productDetails: Partial<Record<ProductCatalogId, ProductDetail>> = {
+/** Detail page content for every catalog product. */
+export const productDetails: Record<ProductCatalogId, ProductDetail> = {
   'rolling-mill-tmt-bar': rollingMillTmtBar,
-}
-
-export function getProductDetail(id: ProductCatalogId) {
-  return productDetails[id]
+  'rolling-mill-section': rollingMillSection,
+  'induction-furnaces': inductionFurnaces,
+  'wire-rod-lines': wireRodLines,
+  'turnkey-solutions-for-steel-plants': turnkeySolutions,
 }
 
 export type * from './productDetail.types'

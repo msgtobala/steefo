@@ -10,6 +10,14 @@ import { ProductSectionTitle } from './ProductSectionTitle'
 
 export type ProductSpecificationsProps = ProductDetail['specifications']
 
+/** Figma px size → fluid size, with Figma's fixed px tracking kept in em. */
+function valueStyle(size: number, minScale: number, tracking: number) {
+  return {
+    fontSize: `clamp(${size * minScale}px, ${size / 14.4}vw, ${size}px)`,
+    letterSpacing: `${tracking / size}em`,
+  }
+}
+
 const LABEL_CLASS = 'font-display text-lg leading-[1.3] text-white'
 
 /** Spec cards — Figma 2024:415. Single-number values count up on scroll. */
@@ -82,7 +90,8 @@ export function ProductSpecifications({
               />
               <p className={`relative ${LABEL_CLASS}`}>{capacity.label}</p>
               <p
-                className="relative whitespace-nowrap font-display text-[clamp(3.75rem,8.9vw,8rem)] leading-none tracking-[-0.047em] text-white"
+                className="relative whitespace-nowrap font-display leading-none text-white"
+                style={valueStyle(capacity.size ?? 128, 0.469, -6)}
                 data-count-up={capacity.value}
               >
                 {capacity.value}
@@ -97,7 +106,8 @@ export function ProductSpecifications({
                 <div className="flex flex-col gap-1">
                   <p className={LABEL_CLASS}>{accent.label}</p>
                   <p
-                    className="whitespace-nowrap font-display text-[clamp(2.5rem,3.9vw,3.5rem)] leading-none tracking-[-0.036em] text-white"
+                    className="whitespace-nowrap font-display leading-none text-white"
+                    style={valueStyle(accent.size ?? 56, 0.714, -2)}
                     data-count-up={accent.value}
                   >
                     {accent.value}
@@ -146,11 +156,8 @@ export function ProductSpecifications({
               <div className="flex flex-col gap-2">
                 <p className={LABEL_CLASS}>{highlight.label}</p>
                 <p
-                  className={`whitespace-nowrap font-display leading-none text-white ${
-                    highlight.compact
-                      ? 'text-[clamp(2.25rem,3.75vw,3.375rem)] tracking-[-0.037em]'
-                      : 'text-[clamp(2.5rem,5vw,4.5rem)] tracking-[-0.028em]'
-                  }`}
+                  className="whitespace-nowrap font-display leading-none text-white"
+                  style={valueStyle(highlight.size ?? 72, 0.556, -2)}
                 >
                   {highlight.value}
                 </p>

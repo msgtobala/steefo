@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Diagram">
+<path id="Vector" d="M84 30C84 43.2548 73.2548 54 60 54C46.7452 54 36 43.2548 36 30C36 16.7452 46.7452 6 60 6C73.2548 6 84 16.7452 84 30Z" stroke-width="3" stroke="white"/>
+<path id="Vector_2" d="M84 90C84 103.255 73.2548 114 60 114C46.7452 114 36 103.255 36 90C36 76.7452 46.7452 66 60 66C73.2548 66 84 76.7452 84 90Z" stroke-width="3" stroke="white"/>
+<path id="Vector_3" d="M2 60H60" stroke-width="12" stroke="#FF8A1F"/>
+<path id="Vector_4" d="M60 60H118" stroke-width="6" stroke="#C8322B"/>
+</g>
+</svg>

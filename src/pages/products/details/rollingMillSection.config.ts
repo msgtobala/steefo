@@ -3,17 +3,10 @@ import { buildMailto } from '../../../utils'
 import type { ProductDetail } from './productDetail.types'
 
 const copy = productDetailsStrings['rolling-mill-section']
-const { overview, process, features, specifications } = copy
+const { overview, process, features, specifications, applications } = copy
 
-/**
- * Product 02 — Figma 2024:626
- * Not in `details/index` yet: `applications` (2024:932) and `quote` (2024:968)
- * are still missing. Add them, type this as `ProductDetail`, then register it.
- */
-export const rollingMillSection: Omit<
-  ProductDetail,
-  'applications' | 'quote'
-> = {
+/** Product 02 — Figma 1:513 */
+export const rollingMillSection: ProductDetail = {
   hero: { ...copy.hero, image: 'sectionHeroBanner' },
   overview: {
     ...overview,
@@ -78,7 +71,7 @@ export const rollingMillSection: Omit<
         { id: 'angle', ...specifications.list.items.angle },
       ],
     },
-    highlight: { ...specifications.highlight, icon: 'specTune', compact: true },
+    highlight: { ...specifications.highlight, size: 54, icon: 'specTune' },
     custom: {
       ...specifications.custom,
       items: [
@@ -91,4 +84,19 @@ export const rollingMillSection: Omit<
       ],
     },
   },
+  applications: {
+    ...applications,
+    items: [
+      { id: 'industrial', ...applications.items.industrial, image: 'sectionApplicationIndustrialBuildings' },
+      { id: 'bridges', ...applications.items.bridges, image: 'sectionApplicationBridges' },
+      { id: 'towers', ...applications.items.towers, image: 'sectionApplicationTransmissionTowers' },
+      { id: 'vehicles', ...applications.items.vehicles, image: 'sectionApplicationVehiclesMachinery' },
+    ],
+    suits: [
+      { id: 'new-mills', ...applications.suits.newMills },
+      { id: 'upgrades', ...applications.suits.upgrades },
+      { id: 'multi-product', ...applications.suits.multiProduct },
+    ],
+  },
+  quote: copy.quote,
 }

@@ -26,6 +26,22 @@ import featureMultiStrand from '../assets/icons/products/feature-multi-strand.sv
 import featureFurnaceTemperature from '../assets/icons/products/feature-furnace-temperature.svg'
 import specThermostat from '../assets/icons/products/spec-thermostat.svg'
 import specTune from '../assets/icons/products/spec-tune.svg'
+import featureDirectHeating from '../assets/icons/products/feature-direct-heating.svg'
+import featureStirring from '../assets/icons/products/feature-stirring.svg'
+import featureCharging from '../assets/icons/products/feature-charging.svg'
+import featureSizeRange from '../assets/icons/products/feature-size-range.svg'
+import featureHandover from '../assets/icons/products/feature-handover.svg'
+import featureCooling from '../assets/icons/products/feature-cooling.svg'
+import featureCoil from '../assets/icons/products/feature-coil.svg'
+import featureLayout from '../assets/icons/products/feature-layout.svg'
+import featureContact from '../assets/icons/products/feature-contact.svg'
+import featureFactory from '../assets/icons/products/feature-factory.svg'
+import specBolt from '../assets/icons/products/spec-bolt.svg'
+import specConstruction from '../assets/icons/products/spec-construction.svg'
+import specPrecisionManufacturing from '../assets/icons/products/spec-precision-manufacturing.svg'
+import specAdjust from '../assets/icons/products/spec-adjust.svg'
+import specFire from '../assets/icons/products/spec-fire.svg'
+import specAccountTree from '../assets/icons/products/spec-account-tree.svg'
 import facebook from '../assets/icons/social/facebook.svg'
 import instagram from '../assets/icons/social/instagram.svg'
 import whatsapp from '../assets/icons/social/whatsapp.svg'
@@ -66,6 +82,22 @@ export const icons = {
   featureFurnaceTemperature,
   specThermostat,
   specTune,
+  featureDirectHeating,
+  featureStirring,
+  featureCharging,
+  featureSizeRange,
+  featureHandover,
+  featureCooling,
+  featureCoil,
+  featureLayout,
+  featureContact,
+  featureFactory,
+  specBolt,
+  specConstruction,
+  specPrecisionManufacturing,
+  specAdjust,
+  specFire,
+  specAccountTree,
 } as const
 
 export type IconKey = keyof typeof icons

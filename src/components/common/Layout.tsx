@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { matchPath, Outlet, useLocation } from 'react-router-dom'
 import { uiConstants } from '../../constants/ui_constants'
-import { getProductDetail } from '../../pages/products/details'
 import { getProductById } from '../../pages/products/products.config'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -19,8 +18,8 @@ import { cn } from '../../utils/cn'
  * App shell aligned to Figma Home Page 2:45 (1440 artboard).
  * - Header is fixed overlay (desktop 1130×80; compact bar + menu on smaller screens)
  * - Pages own their own Container / section layout
- * - Shared SubscribeBanner + footer gap, except on product pages that carry
- *   their own quote band
+ * - Shared SubscribeBanner + footer gap, except on product detail pages,
+ *   which carry their own quote band
  * - Footer is full-bleed and stacks on mobile/tablet
  * - WhatsApp float stays visible; opens WhatsApp Web Business in a new tab
  * - Page scrolling is eased (Lenis) unless reduced motion is requested
@@ -69,10 +68,8 @@ export function Layout() {
     `${uiConstants.routes.products}/:productId`,
     pathname,
   )
-  const product = getProductById(productMatch?.params.productId ?? '')
-  const hasOwnQuoteBand = product
-    ? getProductDetail(product.id) !== undefined
-    : false
+  const hasOwnQuoteBand =
+    getProductById(productMatch?.params.productId ?? '') !== undefined
 
   return (
     <div className="relative flex min-h-svh flex-col overflow-x-clip font-display">

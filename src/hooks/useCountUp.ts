@@ -25,7 +25,8 @@ export function useCountUp(scope: RefObject<HTMLElement | null>) {
       const tweens = els.map((el) => {
         const raw = el.dataset.countUp ?? el.textContent ?? ''
         const parsed = parseCountValue(raw)
-        if (!parsed) return undefined
+        // Nothing to count for "1 team"
+        if (!parsed || parsed.number < 2) return undefined
 
         const state = { n: 0 }
         el.textContent = `${parsed.prefix}0${parsed.suffix}`
